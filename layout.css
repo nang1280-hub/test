@@ -1,0 +1,342 @@
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+html { scroll-behavior: smooth; }
+#men, #women { scroll-margin-top: 120px; }
+
+/* Navbar */
+#navbar{
+    height: 70px;
+    background: #fff;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    font-size: large;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: #000;
+    text-decoration: none;
+    margin-right: 48px;
+}
+.logo span { color: #e6007e; }
+.nav-links { display: flex; gap: 36px; margin-right: auto; }
+.nav-links a{
+    text-decoration: none;
+    color: #111;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+}
+.nav-links a:hover { color: #e6007e;}
+.right-section {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+.search-container {
+    position: relative;
+}
+.search-container input {
+    width: 100px;
+    height: 40px;
+    padding: 0 16px 0 40px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    font-size: 14px;
+    background: #f8f8f8;
+}
+.search-container input:focus {
+    outline: none;
+    border-color: #e6007e;
+    background: white;
+    width: 200px;
+}
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #777;
+    font-size: 16px;
+}
+.icon-btn {
+    position: relative;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #222;
+    cursor: pointer;
+    padding: 6px;
+    transition: color 0.2s;
+}
+.icon-btn:hover { color: #e6007e; }
+.badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #e6007e;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.auth-links a {
+    text-decoration: none;
+    color: #444;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+.auth-links a:hover { color: #e6007e; background: #fff0f7; }
+.auth-links .register { color: #e6007e; border: 1px solid #e6007e; }
+.auth-links .register:hover { background: #e6007e; color: white; }
+@media (max-width: 1024px) {
+    .nav-links { gap: 24px; }
+    .search-container input { width: 180px;}
+    .search-container input:focus { width: 220px; }
+}
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .logo { margin-right: auto; }
+}
+
+
+/* Dropdown Container */
+.mega-menu {
+    position: absolute;
+    top: 70px;     
+    left: 0;
+    width: 100%;
+    background: #fff;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-top: 1px solid #f0f0f0;
+    padding: 40px 0;
+    display: none; 
+    z-index: 999;
+}
+.mega-menu::before {
+    content: "";
+    position: absolute;
+    top: -20px;    
+    left: 0;
+    width: 100%;
+    height: 20px; 
+    background: transparent; /* មើលមិនឃើញ តែ Mouse រត់កាត់មិនដាច់ */
+}
+.dropdown:hover .mega-menu { display: block; }
+
+/* រៀបចំជួរឈរខាងក្នុង */
+.mega-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-start;
+    gap: 80px;
+    padding: 0 24px;
+}
+.mega-col { display: flex; flex-direction: column; }
+.mega-col h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #000;
+    text-transform: uppercase;
+}
+
+.mega-col a {
+    text-decoration: none;
+    color: #666 !important; /* ប្រើ !important ដើម្បី overwrite style ចាស់ */
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    margin-bottom: 10px;
+    transition: 0.2s;
+}
+.mega-col a:hover { color: #e6007e !important;  padding-left: 5px; }
+
+/* Login and register */
+.btn-open { padding: 12px 25px; text-decoration: none; font-weight: bold; border-radius: 5px; display: inline-block; }
+.Login{text-align: center; font-weight: bold;}
+.forget{text-align: center;}
+.login-btn { background: #fff; color: #000; }
+.reg-btn { background: #fff; color: #000; }
+.login-btn:hover{ background: #dcdcdc; transition: 0.2s;}
+.reg-btn:hover{ background: #dcdcdc; transition: 0.2s; }
+/* ផ្ទាំង Overlay (លាក់ទុកតាមរយៈ opacity: 0 និង pointer-events: none) */
+.modal-wrapper {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+/* នៅពេល ID របស់វាត្រូវបានហៅ (Target) វានឹងបង្ហាញមក */
+.modal-wrapper:target { opacity: 1 ; pointer-events: auto; }
+/* ផ្ទាំង Form */
+.modal-content { background: #fff; padding: 30px; width: 350px; border-radius: 8px; position: relative; }
+.close-x { position: absolute; right: 15px; top: 10px; text-decoration: none; color: #000; font-size: 24px; font-weight: bold; }
+.input-group { margin-bottom: 10px; }
+.input-group label { display: block; margin-bottom: 5px; font-size: 14px; }
+.input-group input { width: 100%; padding: 5px; border: 1px solid #ccc; border-radius: 4px; }        
+.btn-submit { width: 100%; padding: 12px; background: #000; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;}
+.box-style { text-decoration: none; color: black; }
+
+/* Hero */
+.hero {
+    height: 85vh; /* កម្ពស់ ៨៥% នៃអេក្រង់ */
+    width: 100%;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    font-family: sans-serif;
+}
+.hero-content { max-width: 800px; padding: 0 20px;}
+.hero-subtitle {
+    font-size: 14px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: block;
+    animation: fadeInUp 0.8s ease;
+}
+.hero-content h1 { font-size: 60px; font-weight: 800; margin-bottom: 20px; line-height: 1.1; animation: fadeInUp 1s ease;}
+.hero-content p { font-size: 18px; margin-bottom: 35px; font-weight: 300; line-height: 1.6; animation: fadeInUp 1.2s ease;}
+/* button hero */
+.hero-btns { display: flex; gap: 20px; justify-content: center; animation: fadeInUp 1.4s ease;}
+.btn-hero {
+    padding: 15px 35px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+.btn-hero.primary { background-color: transparent; color: #fff; border: 2px solid #fff;}
+.btn-hero.secondary { background-color: transparent; color: #fff; border: 2px solid #fff;}
+.btn-hero:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); background-color: #e6007e;}
+
+/* Animation ឱ្យអក្សរអណ្តែតឡើង */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px);} to { opacity: 1; transform: translateY(0);}}
+/* សម្រាប់ទូរស័ព្ទ */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 40px; }
+    .hero-btns { flex-direction: column; }
+    .hero { height: 70vh; }
+}
+/* Main Content */
+/* Header Section */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.header h2 { font-size: 24px; font-weight: bold; }
+.header a { text-decoration: none; color: #000; font-weight: 600; font-size: 14px; }
+/* Grid System (4 Columns) */
+.product-grid { display: flex; gap: 15px; max-width: 1200px; margin: 0 auto; }
+.product-card { flex: 1; position: relative; transition: 0.3s; } /* 1 ចែកជា 4 column ស្មើគ្នា */
+/* Image Styling */
+.img-container { position: relative; background-color: #f7f7f7; overflow: hidden; aspect-ratio: 3 / 4; }
+.img-container img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px;}
+
+/* Discount Badge */
+.badges {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #e74c3c;
+    color: white;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 2px;
+}
+
+/* Vertical Brand Name */
+.brand-name {
+    position: absolute;
+    bottom: 20px;
+    right: 5px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 10px;
+    color: #555;
+    letter-spacing: 1px;
+}
+
+/* Info Section */
+.product-info { padding: 10px 0; }
+.price-row { display: flex; justify-content: space-between; align-items: center; }
+.price { font-size: 16px; font-weight: bold; }
+.price .current { color: #e74c3c; margin-right: 5px; }
+.price .old { color: #888; text-decoration: line-through; font-size: 14px; }
+.wishlist-icon { cursor: pointer; font-size: 30px; }
+.product-title { font-size: 14px; color: #333; margin-top: 5px; }
+
+/* Add to Cart Button */
+.btn-add-cart {
+    width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn-add-cart:hover { background-color: grey; }
+
+/* Responsive for mobile */
+@media (max-width: 768px) {
+    .product-grid { flex-wrap: wrap; }
+    .product-card { flex: 0 0 calc(50% - 10px); } /* ចេញ 2 ក្នុងមួយជួរលើ mobile */
+}
+
+/* Footer */
+.footer{ background:#f5f5f5; padding:40px 60px; }
+.footer-container{ display:flex; justify-content:space-between; flex-wrap:wrap; }
+.footer-col{ width:18%; }
+.footer-col h4{ font-size:14px; margin-bottom:15px; }
+.footer-col p{ font-size:13px; margin:6px 0; color:#333; }
+.footer-col i{ margin-right:8px; }
+.qr{ width:100px; }
+.payment{ margin-top:30px; }
+.payment-icons img{ height: 50px; margin-right:10px; }
+.copyright{ margin-top:20px; border-top:1px solid #ddd; padding-top:10px; font-size:12px; color:#666; text-align:right; }
